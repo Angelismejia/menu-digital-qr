@@ -1,5 +1,5 @@
 /* ============================================================
-   Mandyweb Digital Menu — Tipos del dominio
+   Candy Angelis Digital Menu — Tipos del dominio
    Toda la aplicación se tipa desde aquí. Si necesitas extender
    la plantilla para un cliente, empieza por este archivo.
    ============================================================ */
@@ -205,10 +205,20 @@ export interface RestaurantConfig {
 
   agency: {
     name: string;
+    /** Nombre completo del autor, para créditos y metadatos. */
+    fullName?: string;
+    /** A qué te dedicas; se muestra bajo la firma. */
+    role?: string;
     credit: string;
+    /** Versión corta del crédito, para la tarjeta QR impresa. */
+    creditShort?: string;
     url: string;
     pitch: string;
+    /** Párrafo que explica el producto a un dueño de negocio. */
+    pitchLead?: string;
     pitchCta: string;
+    /** Tres argumentos de venta de la banda de cierre. */
+    highlights?: { icon: 'qr' | 'whatsapp' | 'update'; title: string; text: string }[];
   };
 
   seo: {

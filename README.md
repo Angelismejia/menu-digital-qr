@@ -1,4 +1,4 @@
-# Mandyweb Digital Menu
+# Candy Angelis · Menú Digital
 
 Plantilla comercial de **menú digital con pedidos por WhatsApp** para restaurantes,
 cafeterías, food trucks y picapollos. Pensada para venderse y reutilizarse:
@@ -162,8 +162,9 @@ featureOverrides: { featured: true },   // excepciones puntuales
 
 ```ts
 agency: {
-  name: 'Mandyweb',
-  credit: 'Desarrollado por Mandyweb',
+  name: 'Candy Angelis',
+  fullName: 'Candy Angelis Mejía Soriano',
+  credit: 'Diseñado y desarrollado por Candy Angelis Mejía Soriano',
   url: '',                 // tu WhatsApp, correo o sitio; vacío = texto sin enlace
   pitch: '¿Quieres un menú digital como este para tu negocio?',
   pitchCta: 'Hablemos',
@@ -255,7 +256,7 @@ src/
 
 ## 8. Licencia y créditos
 
-- Código: propiedad de **Mandyweb**. Úsalo y revéndelo en los proyectos de tus clientes.
+- Código: propiedad de **Candy Angelis Mejía Soriano**. Úsalo y revéndelo en los proyectos de tus clientes.
 - Fotografías de demostración: [Unsplash](https://unsplash.com/license) y
   [Pexels](https://www.pexels.com/license/), de uso comercial gratuito y sin
   atribución obligatoria. **Reemplázalas por fotos reales del restaurante** antes de

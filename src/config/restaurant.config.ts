@@ -13,7 +13,7 @@ export const restaurant: RestaurantConfig = {
   // true  → el pedido NO se envía: se muestra una vista previa del mensaje.
   // false → el botón abre WhatsApp con el pedido listo para enviar.
   demoMode: true,
-  demoNotice: 'Restaurante ficticio creado por Mandyweb para demostrar el producto.',
+  demoNotice: 'Restaurante ficticio creado por Candy Angelis Mejía Soriano para demostrar el producto.',
 
   /* ---------- Plan comercial ---------- */
   // 'basic' | 'professional' | 'premium'  (ver src/config/features.ts)
@@ -124,13 +124,38 @@ export const restaurant: RestaurantConfig = {
     footnote: 'Apunta la cámara de tu teléfono al código',
   },
 
+  /* ---------- Autoría / quien vende el producto ----------
+     Este bloque es tu firma comercial: aparece en el pie, en la
+     banda de cierre y en la tarjeta QR que imprime el cliente. */
   agency: {
-    name: 'Mandyweb',
-    credit: 'Desarrollado por Mandyweb',
-    // Coloca aquí tu WhatsApp, correo o sitio web. Vacío = no se muestra el enlace.
+    name: 'Candy Angelis',
+    fullName: 'Candy Angelis Mejía Soriano',
+    role: 'Diseño y desarrollo web',
+    credit: 'Diseñado y desarrollado por Candy Angelis Mejía Soriano',
+    creditShort: 'Menú digital por Candy Angelis',
+    // Coloca aquí tu WhatsApp, correo o sitio web. Vacío = no se muestra el botón.
     url: '',
     pitch: '¿Quieres un menú digital como este para tu negocio?',
+    pitchLead:
+      'Tus clientes escanean el código QR en la mesa, arman su pedido y te llega directo al WhatsApp. Sin apps que descargar y sin comisiones por pedido.',
     pitchCta: 'Hablemos',
+    highlights: [
+      {
+        icon: 'qr',
+        title: 'Un QR en cada mesa',
+        text: 'Lo imprimes una vez y queda listo en mesas, vitrina y delivery.',
+      },
+      {
+        icon: 'whatsapp',
+        title: 'Pedidos a tu WhatsApp',
+        text: 'El pedido llega ordenado y con el total ya calculado.',
+      },
+      {
+        icon: 'update',
+        title: 'Precios siempre al día',
+        text: 'Cambias platos, precios y promos cuando quieras.',
+      },
+    ],
   },
 
   seo: {

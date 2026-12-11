@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /* ============================================================
-   TEMA · Mandyweb Digital Menu
+   TEMA · Candy Angelis Digital Menu
    Los valores reales viven en restaurant.config.ts y se inyectan
    en tiempo de ejecución (src/lib/theme.ts). Aquí solo quedan los
    valores por defecto para el primer pintado.
@@ -347,3 +347,27 @@
 .anim-sheet-out { animation: mw-sheet-down 0.22s cubic-bezier(0.4, 0, 1, 1) forwards; }
 .anim-drawer-out { animation: mw-slide-right 0.22s cubic-bezier(0.4, 0, 1, 1) forwards; }
 .anim-pop-out { animation: mw-pop-out 0.2s ease-in forwards; }
+
+/* ============================================================
+   PULIDO FINO
+   ============================================================ */
+
+/* Barra de desplazamiento con los colores de la marca */
+@supports (scrollbar-color: auto) {
+  html {
+    scrollbar-color: color-mix(in oklab, var(--mw-charcoal) 32%, transparent) transparent;
+    scrollbar-width: thin;
+  }
+}
+
+/* Las tarjetas ganan profundidad al pasar el cursor, no solo altura */
+@media (hover: hover) {
+  .lift:hover {
+    filter: drop-shadow(0 14px 22px color-mix(in oklab, var(--mw-charcoal) 16%, transparent));
+  }
+}
+
+/* Deja respirar la tipografía display en pantallas muy anchas */
+@media (min-width: 1800px) {
+  .headline-xl { font-size: 6.75rem; }
+}

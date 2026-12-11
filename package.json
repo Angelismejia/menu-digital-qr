@@ -1,9 +1,9 @@
 {
-  "name": "mandyweb-digital-menu",
+  "name": "candy-angelis-digital-menu",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Menú digital premium para restaurantes — plantilla comercial de Mandyweb.",
+  "description": "Menú digital premium para restaurantes — plantilla comercial de Candy Angelis Mejía Soriano.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

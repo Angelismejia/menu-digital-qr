@@ -185,7 +185,7 @@ export function QrPage({ onBack }: { onBack: () => void }) {
 
               <div className="mt-7 flex items-center justify-center gap-2 border-t border-charcoal/12 pt-4 text-[0.68rem] uppercase tracking-[0.14em] text-charcoal/40">
                 <StarBurst className="h-2.5 w-2.5 text-orange" />
-                {restaurant.agency.credit}
+                {restaurant.agency.creditShort ?? restaurant.agency.credit}
               </div>
             </div>
           </section>
