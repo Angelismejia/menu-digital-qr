@@ -5,8 +5,10 @@ import tailwindcss from '@tailwindcss/vite';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  // Cambia `base` solo si publicas en un subdirectorio (p. ej. '/menu/').
-  base: '/',
+  // Base de publicación. En local y en un dominio propio es '/'.
+  // Para publicar en un subdirectorio (GitHub Pages) se define VITE_BASE
+  // en el despliegue, p. ej. VITE_BASE=/menu-digital-qr/.
+  base: process.env.VITE_BASE || '/',
   build: {
     target: 'es2020',
     cssTarget: 'safari15',

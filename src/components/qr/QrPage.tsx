@@ -5,6 +5,7 @@ import { Wordmark } from '../layout/Wordmark';
 import { Button } from '../ui/Button';
 import { StarBurst } from '../ui/Doodles';
 import { restaurant } from '../../config/restaurant.config';
+import { assetUrl } from '../../lib/asset';
 
 const SLUG = restaurant.brand.name
   .toLowerCase()
@@ -152,7 +153,7 @@ export function QrPage({ onBack }: { onBack: () => void }) {
           <section aria-label="Vista previa de la tarjeta" className="flex justify-center">
             <div className="print-sheet w-full max-w-[26rem] rounded-[2rem] border-[1.5px] border-charcoal bg-cream px-7 py-9 text-center shadow-[8px_10px_0_0_var(--mw-charcoal)]">
               <div className="flex items-center justify-center gap-3">
-                <img src={restaurant.brand.logo} alt="" width={44} height={44} className="h-11 w-11" />
+                <img src={assetUrl(restaurant.brand.logo)} alt="" width={44} height={44} className="h-11 w-11" />
                 <Wordmark size="md" />
               </div>
 

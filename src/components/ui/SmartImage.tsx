@@ -1,5 +1,6 @@
 import { memo, useState } from 'react';
 import { cn } from '../../lib/cn';
+import { assetUrl } from '../../lib/asset';
 
 const FALLBACK =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='%23efe4d2'/%3E%3Cpath d='M1.55 1.05v.9m0 0v.6m0-.6h.9m0-.9v1.5' stroke='%2320201e' stroke-width='.07' stroke-linecap='round' opacity='.35'/%3E%3C/svg%3E";
@@ -37,11 +38,16 @@ export const SmartImage = memo(function SmartImage({
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  const srcSet = src2x && !failed ? `${src} ${baseWidth}w, ${src2x} ${baseWidth * 2}w` : undefined;
+  const resolved = assetUrl(src);
+  const resolved2x = src2x ? assetUrl(src2x) : undefined;
+  const srcSet =
+    resolved2x && !failed
+      ? `${resolved} ${baseWidth}w, ${resolved2x} ${baseWidth * 2}w`
+      : undefined;
 
   return (
     <img
-      src={failed ? FALLBACK : src}
+      src={failed ? FALLBACK : resolved}
       srcSet={srcSet}
       sizes={srcSet ? sizes : undefined}
       alt={alt}

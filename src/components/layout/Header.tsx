@@ -3,6 +3,7 @@ import { MessageCircle, QrCode, ShoppingBag } from 'lucide-react';
 import { Wordmark } from './Wordmark';
 import { Marquee } from '../ui/Marquee';
 import { restaurant } from '../../config/restaurant.config';
+import { assetUrl } from '../../lib/asset';
 import { features } from '../../config/features';
 import { buildContactUrl } from '../../lib/whatsapp';
 import { cn } from '../../lib/cn';
@@ -58,7 +59,7 @@ export const Header = memo(function Header({
         <div className="mx-auto flex h-full max-w-[86rem] items-center justify-between gap-4 px-gutter">
           <a href="#inicio" className="flex items-center gap-3" aria-label={`${restaurant.brand.name} — inicio`}>
             <img
-              src={restaurant.brand.logo}
+              src={assetUrl(restaurant.brand.logo)}
               alt=""
               width={40}
               height={40}
