@@ -1,0 +1,349 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   TEMA · Mandyweb Digital Menu
+   Los valores reales viven en restaurant.config.ts y se inyectan
+   en tiempo de ejecución (src/lib/theme.ts). Aquí solo quedan los
+   valores por defecto para el primer pintado.
+   ============================================================ */
+
+:root {
+  --mw-cream: #f8f1e5;
+  --mw-orange: #e94e24;
+  --mw-mustard: #ffc83d;
+  --mw-charcoal: #20201e;
+  --mw-olive: #42633e;
+
+  --mw-font-display: 'Anton', 'Barlow Condensed', system-ui, sans-serif;
+  --mw-font-heading: 'Barlow Condensed', system-ui, sans-serif;
+  --mw-font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  --mw-header: 4.25rem;
+}
+
+@theme {
+  --color-cream: var(--mw-cream);
+  --color-orange: var(--mw-orange);
+  --color-mustard: var(--mw-mustard);
+  --color-charcoal: var(--mw-charcoal);
+  --color-olive: var(--mw-olive);
+
+  --font-display: var(--mw-font-display);
+  --font-heading: var(--mw-font-heading);
+  --font-body: var(--mw-font-body);
+
+  --radius-card: 1.75rem;
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* compensa el header + la barra de categorías pegajosa */
+    scroll-padding-top: calc(var(--mw-header) + 3.75rem);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--mw-cream);
+    color: var(--mw-charcoal);
+    font-family: var(--mw-font-body);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--mw-font-display);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 0.92;
+    text-transform: uppercase;
+  }
+
+  ::selection {
+    background: var(--mw-mustard);
+    color: var(--mw-charcoal);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--mw-orange);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  button {
+    font-family: inherit;
+  }
+
+  input, textarea, select {
+    font-family: inherit;
+    font-size: 16px; /* evita el zoom automático en iOS */
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+}
+
+/* ============================================================
+   UTILIDADES DE MARCA
+   ============================================================ */
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+@utility mb-safe {
+  margin-bottom: env(safe-area-inset-bottom);
+}
+
+@utility px-gutter {
+  padding-inline: clamp(1.125rem, 5vw, 4.5rem);
+}
+
+@utility scroll-px-gutter {
+  scroll-padding-inline: clamp(1.125rem, 5vw, 4.5rem);
+}
+
+@utility text-balance-tight {
+  text-wrap: balance;
+}
+
+/* Titular editorial: tamaño fluido y tracking apretado */
+@utility headline-xl {
+  font-family: var(--mw-font-display);
+  font-size: clamp(2.75rem, 8.6vw, 6.25rem);
+  line-height: 0.84;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+@utility headline-lg {
+  font-family: var(--mw-font-display);
+  font-size: clamp(2rem, 5.2vw, 3.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+@utility label-cap {
+  font-family: var(--mw-font-heading);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+}
+
+/* Formas orgánicas para las fotos (nada de rectángulos por todos lados) */
+@utility blob-a {
+  border-radius: 58% 42% 47% 53% / 45% 54% 46% 55%;
+}
+
+@utility blob-b {
+  border-radius: 46% 54% 62% 38% / 55% 43% 57% 45%;
+}
+
+@utility card-edge {
+  border: 1.5px solid var(--mw-charcoal);
+  box-shadow: 4px 5px 0 0 var(--mw-charcoal);
+}
+
+@utility card-edge-soft {
+  border: 1.5px solid color-mix(in oklab, var(--mw-charcoal) 16%, transparent);
+}
+
+/* ============================================================
+   TEXTURAS Y DECORACIÓN
+   ============================================================ */
+
+.texture-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dot-grid {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--mw-charcoal) 22%, transparent) 1.4px,
+    transparent 1.4px
+  );
+  background-size: 14px 14px;
+}
+
+/* ============================================================
+   ANIMACIONES (CSS puro, sin librerías)
+   ============================================================ */
+
+@keyframes mw-fade-up {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes mw-pop {
+  0%   { opacity: 0; transform: scale(0.9) rotate(-4deg); }
+  70%  { opacity: 1; transform: scale(1.03) rotate(1deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes mw-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes mw-spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mw-bump {
+  0%, 100% { transform: scale(1); }
+  35%      { transform: scale(1.18); }
+  70%      { transform: scale(0.95); }
+}
+
+@keyframes mw-sheet-up {
+  from { transform: translate3d(0, 100%, 0); }
+  to   { transform: none; }
+}
+
+@keyframes mw-slide-left {
+  from { transform: translate3d(100%, 0, 0); }
+  to   { transform: none; }
+}
+
+@keyframes mw-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes mw-shimmer {
+  to { background-position-x: -200%; }
+}
+
+@keyframes mw-float {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50%      { transform: translateY(-7px) rotate(-3deg); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+}
+
+.reveal-in {
+  animation: mw-fade-up 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-pop { animation: mw-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.anim-fade-in { animation: mw-fade-in 0.3s ease-out both; }
+.anim-sheet { animation: mw-sheet-up 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-drawer { animation: mw-slide-left 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-bump { animation: mw-bump 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.anim-float { animation: mw-float 5s ease-in-out infinite; }
+.anim-spin-slow { animation: mw-spin-slow 22s linear infinite; }
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: mw-marquee 38s linear infinite;
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--mw-charcoal) 7%, transparent) 25%,
+    color-mix(in oklab, var(--mw-charcoal) 12%, transparent) 37%,
+    color-mix(in oklab, var(--mw-charcoal) 7%, transparent) 63%
+  );
+  background-size: 200% 100%;
+  animation: mw-shimmer 1.4s linear infinite;
+}
+
+/* Feedback táctil en móvil + hover fino en escritorio */
+.press {
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+}
+.press:active {
+  transform: scale(0.96);
+}
+
+.lift {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-5px);
+  }
+  .lift:hover .lift-img {
+    transform: scale(1.06);
+  }
+}
+.lift-img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================
+   ACCESIBILIDAD: menos movimiento
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal { opacity: 1; transform: none; }
+  .marquee-track { animation: none; }
+}
+
+/* ============================================================
+   IMPRESIÓN (tarjeta QR)
+   ============================================================ */
+
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 148mm !important;
+  }
+  @page { margin: 12mm; }
+}
+
+/* Animaciones de salida de los diálogos */
+@keyframes mw-fade-out { to { opacity: 0; } }
+@keyframes mw-sheet-down { to { transform: translate3d(0, 100%, 0); } }
+@keyframes mw-slide-right { to { transform: translate3d(100%, 0, 0); } }
+@keyframes mw-pop-out { to { opacity: 0; transform: scale(0.96); } }
+
+.anim-fade-out { animation: mw-fade-out 0.2s ease-in forwards; }
+.anim-sheet-out { animation: mw-sheet-down 0.22s cubic-bezier(0.4, 0, 1, 1) forwards; }
+.anim-drawer-out { animation: mw-slide-right 0.22s cubic-bezier(0.4, 0, 1, 1) forwards; }
+.anim-pop-out { animation: mw-pop-out 0.2s ease-in forwards; }
