@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="La Esquina del Sabor">
+  <circle cx="48" cy="48" r="46" fill="#E94E24"/>
+  <circle cx="48" cy="48" r="46" fill="none" stroke="#20201E" stroke-width="3"/>
+  <circle cx="48" cy="48" r="37" fill="#F8F1E5"/>
+  <g stroke="#20201E" stroke-width="2.6" stroke-linejoin="round">
+    <path d="M26 45a22 17 0 0 1 44 0z" fill="#FFC83D"/>
+    <rect x="24.5" y="46.5" width="47" height="9" rx="4.5" fill="#20201E"/>
+    <path d="M26 57.5h44a0 0 0 0 1 0 0 11 11 0 0 1-11 11H37a11 11 0 0 1-11-11z" fill="#FFC83D"/>
+  </g>
+  <g fill="#F8F1E5">
+    <circle cx="39" cy="36" r="1.9"/>
+    <circle cx="48" cy="32.5" r="1.9"/>
+    <circle cx="57" cy="36" r="1.9"/>
+  </g>
+  <path d="M78 18l2.3 6.1L86 26l-5.7 1.9L78 34l-2.3-6.1L70 26l5.7-1.9z" fill="#FFC83D" stroke="#20201E" stroke-width="2" stroke-linejoin="round"/>
+</svg>
