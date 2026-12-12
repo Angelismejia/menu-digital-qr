@@ -9,21 +9,19 @@ import {
 import { useLocalStorage } from './useLocalStorage';
 import { calcTotals } from '../lib/totals';
 import { normalize } from '../lib/format';
-import { restaurant } from '../config/restaurant.config';
+import {
+  clampQuantity,
+  emptyCheckout,
+  MAX_LINES,
+  sanitizeCart,
+  sanitizeCheckout,
+} from '../lib/cart';
+import { cleanText, LIMITS } from '../lib/sanitize';
 import type { CartItem, CheckoutInfo, OrderTotals, Product } from '../types';
 
-const CART_KEY = 'mw_cart_v1';
-const CUSTOMER_KEY = 'mw_customer_v1';
-
-const firstOrderType = restaurant.orderTypes.find((o) => o.enabled)?.id ?? 'pickup';
-
-const emptyCheckout: CheckoutInfo = {
-  name: '',
-  orderType: firstOrderType,
-  address: '',
-  table: '',
-  notes: '',
-};
+/** Claves del almacenamiento. Se exportan para poder limpiarlas al recuperarse de un fallo. */
+export const CART_KEY = 'mw_cart_v1';
+export const CUSTOMER_KEY = 'mw_customer_v1';
 
 interface CartContextValue {
   items: CartItem[];
@@ -48,21 +46,30 @@ const makeLineId = (productId: string, notes: string) => {
 };
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useLocalStorage<CartItem[]>(CART_KEY, []);
-  const [checkout, setCheckout] = useLocalStorage<CheckoutInfo>(CUSTOMER_KEY, emptyCheckout);
+  const [items, setItems] = useLocalStorage<CartItem[]>(CART_KEY, [], {
+    sanitize: sanitizeCart,
+  });
+  const [checkout, setCheckout] = useLocalStorage<CheckoutInfo>(CUSTOMER_KEY, emptyCheckout, {
+    sanitize: sanitizeCheckout,
+  });
   const [pulse, setPulse] = useState(0);
   const [lastAdded, setLastAdded] = useState<string | null>(null);
 
   const addItem = useCallback(
     (product: Product, quantity = 1, notes = '') => {
-      const lineId = makeLineId(product.id, notes);
+      const safeNotes = cleanText(notes, LIMITS.itemNotes);
+      const amount = clampQuantity(quantity);
+      const lineId = makeLineId(product.id, safeNotes);
       setItems((current) => {
         const existing = current.find((item) => item.lineId === lineId);
         if (existing) {
           return current.map((item) =>
-            item.lineId === lineId ? { ...item, quantity: item.quantity + quantity } : item,
+            item.lineId === lineId
+              ? { ...item, quantity: clampQuantity(item.quantity + amount) }
+              : item,
           );
         }
+        if (current.length >= MAX_LINES) return current;
         return [
           ...current,
           {
@@ -71,8 +78,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
             name: product.name,
             price: product.price,
             image: product.image,
-            quantity,
-            notes: notes.trim() || undefined,
+            quantity: amount,
+            notes: safeNotes || undefined,
           },
         ];
       });
@@ -87,7 +94,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       setItems((current) =>
         quantity <= 0
           ? current.filter((item) => item.lineId !== lineId)
-          : current.map((item) => (item.lineId === lineId ? { ...item, quantity } : item)),
+          : current.map((item) =>
+              item.lineId === lineId ? { ...item, quantity: clampQuantity(quantity) } : item,
+            ),
       );
     },
     [setItems],
@@ -101,7 +110,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const clear = useCallback(() => setItems([]), [setItems]);
 
   const updateCheckout = useCallback(
-    (patch: Partial<CheckoutInfo>) => setCheckout((current) => ({ ...current, ...patch })),
+    (patch: Partial<CheckoutInfo>) =>
+      // Se guarda recortado al límite del campo; el saneado completo
+      // (marcado y saltos de línea) se aplica al armar el mensaje.
+      setCheckout((current) => ({
+        ...current,
+        ...patch,
+        ...(patch.name !== undefined && { name: patch.name.slice(0, LIMITS.name) }),
+        ...(patch.table !== undefined && { table: patch.table.slice(0, LIMITS.table) }),
+        ...(patch.address !== undefined && { address: patch.address.slice(0, LIMITS.address) }),
+        ...(patch.notes !== undefined && { notes: patch.notes.slice(0, LIMITS.orderNotes) }),
+      })),
     [setCheckout],
   );
 
