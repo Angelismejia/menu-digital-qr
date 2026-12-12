@@ -4,9 +4,10 @@ import { Sheet } from '../ui/Sheet';
 import { SmartImage } from '../ui/SmartImage';
 import { QuantityStepper } from '../ui/QuantityStepper';
 import { formatPrice } from '../../lib/format';
+import { LIMITS } from '../../lib/sanitize';
 import type { Product } from '../../types';
 
-const MAX_NOTES = 140;
+const MAX_NOTES = LIMITS.itemNotes;
 
 interface ProductSheetProps {
   product: Product | null;

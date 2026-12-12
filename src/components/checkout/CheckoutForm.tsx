@@ -1,6 +1,7 @@
 import { Bike, ShoppingBag, UtensilsCrossed } from 'lucide-react';
 import { restaurant } from '../../config/restaurant.config';
 import { cn } from '../../lib/cn';
+import { LIMITS } from '../../lib/sanitize';
 import type { CheckoutInfo, OrderTypeId } from '../../types';
 
 const ICONS: Record<OrderTypeId, typeof Bike> = {
@@ -71,6 +72,7 @@ export function CheckoutForm({ value, errors, onChange }: CheckoutFormProps) {
             id="mw-name"
             type="text"
             autoComplete="name"
+            maxLength={LIMITS.name}
             value={value.name}
             onChange={(event) => onChange({ name: event.target.value })}
             placeholder="¿A nombre de quién va el pedido?"
@@ -94,6 +96,7 @@ export function CheckoutForm({ value, errors, onChange }: CheckoutFormProps) {
               id="mw-table"
               type="text"
               inputMode="numeric"
+              maxLength={LIMITS.table}
               value={value.table}
               onChange={(event) => onChange({ table: event.target.value })}
               placeholder="Ej.: 7"
@@ -118,6 +121,7 @@ export function CheckoutForm({ value, errors, onChange }: CheckoutFormProps) {
               id="mw-address"
               type="text"
               autoComplete="street-address"
+              maxLength={LIMITS.address}
               value={value.address}
               onChange={(event) => onChange({ address: event.target.value })}
               placeholder="Calle, número, sector y punto de referencia"
@@ -145,7 +149,7 @@ export function CheckoutForm({ value, errors, onChange }: CheckoutFormProps) {
           <textarea
             id="mw-order-notes"
             rows={3}
-            maxLength={200}
+            maxLength={LIMITS.orderNotes}
             value={value.notes}
             onChange={(event) => onChange({ notes: event.target.value })}
             placeholder="Ej.: tocar el timbre, dejar en recepción, servilletas extra…"
