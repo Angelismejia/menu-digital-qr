@@ -1,5 +1,6 @@
 import { restaurant } from '../config/restaurant.config';
 import { formatPrice } from './format';
+import { cleanText, LIMITS } from './sanitize';
 import type { CartItem, CheckoutInfo, OrderTotals, OrderTypeOption } from '../types';
 
 const DIVIDER = '━━━━━━━━━━━━━━';
@@ -9,7 +10,16 @@ function orderTypeLabel(id: CheckoutInfo['orderType']): string {
   return option?.label ?? id;
 }
 
-/** Arma el mensaje del pedido tal como lo recibirá el restaurante en WhatsApp. */
+/**
+ * Arma el mensaje del pedido tal como lo recibirá el restaurante en
+ * WhatsApp.
+ *
+ * Cada dato escrito por el cliente pasa por `cleanText`: así ninguna
+ * nota puede colar saltos de línea ni marcado y fabricar una línea
+ * falsa — un "*TOTAL: RD$0*", por ejemplo — que al restaurante le
+ * parezca generada por el menú. Los nombres y precios de los
+ * productos los pone la carta, no el navegador del cliente.
+ */
 export function buildOrderMessage(
   items: CartItem[],
   info: CheckoutInfo,
@@ -19,14 +29,17 @@ export function buildOrderMessage(
 
   lines.push(`*NUEVO PEDIDO · ${restaurant.brand.name}*`);
   lines.push(DIVIDER);
-  lines.push(`*Cliente:* ${info.name.trim()}`);
+  lines.push(`*Cliente:* ${cleanText(info.name, LIMITS.name)}`);
   lines.push(`*Tipo:* ${orderTypeLabel(info.orderType)}`);
 
-  if (info.orderType === 'delivery' && info.address.trim()) {
-    lines.push(`*Dirección:* ${info.address.trim()}`);
+  const address = cleanText(info.address, LIMITS.address);
+  const table = cleanText(info.table, LIMITS.table);
+
+  if (info.orderType === 'delivery' && address) {
+    lines.push(`*Dirección:* ${address}`);
   }
-  if (info.orderType === 'dine-in' && info.table.trim()) {
-    lines.push(`*Mesa:* ${info.table.trim()}`);
+  if (info.orderType === 'dine-in' && table) {
+    lines.push(`*Mesa:* ${table}`);
   }
 
   lines.push(DIVIDER);
@@ -34,7 +47,8 @@ export function buildOrderMessage(
 
   items.forEach((item) => {
     lines.push(`${item.quantity}× ${item.name} — ${formatPrice(item.price * item.quantity)}`);
-    if (item.notes?.trim()) lines.push(`   ↳ _${item.notes.trim()}_`);
+    const notes = cleanText(item.notes, LIMITS.itemNotes);
+    if (notes) lines.push(`   ↳ _${notes}_`);
   });
 
   lines.push(DIVIDER);
@@ -42,15 +56,16 @@ export function buildOrderMessage(
   if (totals.deliveryFee > 0) lines.push(`Delivery: ${formatPrice(totals.deliveryFee)}`);
   lines.push(`*TOTAL: ${formatPrice(totals.total)}*`);
 
-  if (info.notes.trim()) {
+  const notes = cleanText(info.notes, LIMITS.orderNotes);
+  if (notes) {
     lines.push(DIVIDER);
-    lines.push(`*Nota:* ${info.notes.trim()}`);
+    lines.push(`*Nota:* ${notes}`);
   }
 
   lines.push(DIVIDER);
   lines.push(`_Pedido enviado desde el menú digital de ${restaurant.brand.name}_`);
 
-  return lines.join('\n');
+  return lines.join('\n').slice(0, LIMITS.message);
 }
 
 /** Enlace wa.me con el mensaje ya codificado. */
