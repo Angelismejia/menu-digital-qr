@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Nombre del proyecto en Cloudflare Pages. De él sale la dirección
+  // pública: menu-digital-qr.pages.dev. Si se cambia aquí, hay que
+  // cambiar también SITE_URL_FIJA en vite.config.ts y las URL
+  // absolutas de index.html.
+  "name": "menu-digital-qr",
+  "compatibility_date": "2026-12-13",
+  // Carpeta que sube `wrangler pages deploy`. Es la salida de Vite,
+  // e incluye public/_headers, que es lo que convierte la política de
+  // seguridad en cabeceras HTTP de verdad.
+  "pages_build_output_dir": "dist"
+}

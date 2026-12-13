@@ -220,6 +220,29 @@ expresar en una etiqueta `<meta>` y solo existen aquí: `frame-ancestors`
 (con `X-Frame-Options`), que impide incrustar el menú en otro sitio, y
 `X-Content-Type-Options: nosniff`.
 
+#### Desde la terminal (es lo que trae configurado)
+
+El proyecto incluye `wrangler` y el archivo `wrangler.jsonc`, así que la
+compilación se hace en tu máquina y se sube el resultado:
+
+```bash
+npx wrangler login   # una sola vez, abre el navegador
+npm run deploy       # compila y publica
+```
+
+`npm run deploy` crea el proyecto `menu-digital-qr` la primera vez y a partir
+de ahí publica sobre él. La dirección sale del nombre del proyecto en
+`wrangler.jsonc`; si lo cambias, cambia también `SITE_URL_FIJA` en
+`vite.config.ts` y las URL absolutas de `index.html`, porque son las que se
+buscan y se sustituyen al compilar.
+
+En un servidor de integración continua, en lugar de `wrangler login` define
+`CLOUDFLARE_API_TOKEN` con un token con permiso *Cloudflare Pages: Edit*.
+
+#### Conectando el repositorio
+
+La alternativa es que compile Cloudflare en cada push:
+
 1. En *Workers & Pages* → *Create* → *Pages* → *Connect to Git*, autoriza
    GitHub y elige el repositorio.
 2. Configuración de compilación:
@@ -227,15 +250,17 @@ expresar en una etiqueta `<meta>` y solo existen aquí: `frame-ancestors`
    - **Build output directory:** `dist`
    - **Node version:** la toma de `.node-version` (24).
    - **No definas `VITE_BASE`:** el sitio va en la raíz del dominio.
-3. Define la variable de entorno **`VITE_SITE_URL`** con la dirección final
-   (`https://tu-proyecto.pages.dev` o el dominio del cliente, sin barra al
-   final). De ahí salen la etiqueta canónica, la imagen de Open Graph y los
-   datos estructurados de `index.html`; si no la defines, quedan apuntando a
-   la dirección anterior y el enlace compartido muestra una imagen rota.
+3. Si la dirección final no es `https://menu-digital-qr.pages.dev`, define la
+   variable de entorno **`VITE_SITE_URL`** con la que sea, sin barra al final.
+   De ahí salen la etiqueta canónica, la imagen de Open Graph y los datos
+   estructurados de `index.html`; si no coincide, el enlace compartido muestra
+   una imagen rota.
 4. Agrega el dominio del cliente en *Custom domains* y actualiza
    `VITE_SITE_URL` para que coincida.
 
-Sin repositorio, también funciona `npx wrangler pages deploy dist`.
+> El código QR de `#/qr` se genera a partir de la dirección desde la que se
+> abre la página, así que cualquier QR impreso con un dominio anterior deja de
+> funcionar: vuelve a generarlo tras cada cambio de dominio.
 
 ### Netlify / Vercel / hosting propio
 

@@ -8,3 +8,6 @@ dist-ssr
 .env.*
 !.env.example
 npm-debug.log*
+
+# Caché local de Wrangler
+.wrangler

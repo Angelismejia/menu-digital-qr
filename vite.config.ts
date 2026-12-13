@@ -43,9 +43,14 @@ const CSP = [
 
    Por eso se reescriben al compilar a partir de VITE_SITE_URL, que
    se puede definir en el panel del hosting sin tocar el código.
+
+   SITE_URL_FIJA es la dirección escrita a mano en index.html; es la
+   que se busca y se sustituye. Si se cambia una, hay que cambiar la
+   otra, porque si no la sustitución no encuentra nada y las URL se
+   quedan como están.
    ============================================================ */
-const SITE_URL_ANTERIOR = 'https://angelismejia.github.io/menu-digital-qr';
-const SITE_URL = (process.env.VITE_SITE_URL || SITE_URL_ANTERIOR).replace(/\/+$/, '');
+const SITE_URL_FIJA = 'https://menu-digital-qr.pages.dev';
+const SITE_URL = (process.env.VITE_SITE_URL || SITE_URL_FIJA).replace(/\/+$/, '');
 
 function securityHeaders(): Plugin {
   return {
@@ -53,7 +58,7 @@ function securityHeaders(): Plugin {
     apply: 'build',
     transformIndexHtml(html) {
       return {
-        html: html.split(SITE_URL_ANTERIOR).join(SITE_URL),
+        html: html.split(SITE_URL_FIJA).join(SITE_URL),
         tags: [
           {
             tag: 'meta',
