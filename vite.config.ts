@@ -33,23 +33,40 @@ const CSP = [
   'upgrade-insecure-requests',
 ].join('; ');
 
+/* ============================================================
+   DIRECCIÓN PÚBLICA DEL SITIO
+   index.html lleva URL absolutas que no pueden ser relativas:
+   la etiqueta canónica, las imágenes de Open Graph y Twitter, y
+   los datos estructurados. Si el menú cambia de dominio y se
+   quedan apuntando al anterior, el enlace compartido muestra una
+   imagen rota y los buscadores siguen señalando la dirección vieja.
+
+   Por eso se reescriben al compilar a partir de VITE_SITE_URL, que
+   se puede definir en el panel del hosting sin tocar el código.
+   ============================================================ */
+const SITE_URL_ANTERIOR = 'https://angelismejia.github.io/menu-digital-qr';
+const SITE_URL = (process.env.VITE_SITE_URL || SITE_URL_ANTERIOR).replace(/\/+$/, '');
+
 function securityHeaders(): Plugin {
   return {
     name: 'mw-security-headers',
     apply: 'build',
-    transformIndexHtml() {
-      return [
-        {
-          tag: 'meta',
-          attrs: { 'http-equiv': 'Content-Security-Policy', content: CSP },
-          injectTo: 'head-prepend',
-        },
-        {
-          tag: 'meta',
-          attrs: { name: 'referrer', content: 'strict-origin-when-cross-origin' },
-          injectTo: 'head-prepend',
-        },
-      ];
+    transformIndexHtml(html) {
+      return {
+        html: html.split(SITE_URL_ANTERIOR).join(SITE_URL),
+        tags: [
+          {
+            tag: 'meta',
+            attrs: { 'http-equiv': 'Content-Security-Policy', content: CSP },
+            injectTo: 'head-prepend',
+          },
+          {
+            tag: 'meta',
+            attrs: { name: 'referrer', content: 'strict-origin-when-cross-origin' },
+            injectTo: 'head-prepend',
+          },
+        ],
+      };
     },
   };
 }

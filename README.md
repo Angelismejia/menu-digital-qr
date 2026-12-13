@@ -214,12 +214,26 @@ El resultado es un sitio estático (`dist`): sirve cualquier hosting.
 
 ### Cloudflare Pages (recomendado)
 
-1. Sube el proyecto a un repositorio de Git y conéctalo en Cloudflare Pages.
+Es el hosting de referencia de esta plantilla porque lee `public/_headers` y
+convierte su contenido en cabeceras HTTP reales. Dos de ellas no se pueden
+expresar en una etiqueta `<meta>` y solo existen aquí: `frame-ancestors`
+(con `X-Frame-Options`), que impide incrustar el menú en otro sitio, y
+`X-Content-Type-Options: nosniff`.
+
+1. En *Workers & Pages* → *Create* → *Pages* → *Connect to Git*, autoriza
+   GitHub y elige el repositorio.
 2. Configuración de compilación:
    - **Build command:** `npm run build`
    - **Build output directory:** `dist`
-   - **Node version:** 18 o superior
-3. Agrega el dominio del cliente en *Custom domains*.
+   - **Node version:** la toma de `.node-version` (24).
+   - **No definas `VITE_BASE`:** el sitio va en la raíz del dominio.
+3. Define la variable de entorno **`VITE_SITE_URL`** con la dirección final
+   (`https://tu-proyecto.pages.dev` o el dominio del cliente, sin barra al
+   final). De ahí salen la etiqueta canónica, la imagen de Open Graph y los
+   datos estructurados de `index.html`; si no la defines, quedan apuntando a
+   la dirección anterior y el enlace compartido muestra una imagen rota.
+4. Agrega el dominio del cliente en *Custom domains* y actualiza
+   `VITE_SITE_URL` para que coincida.
 
 Sin repositorio, también funciona `npx wrangler pages deploy dist`.
 
@@ -230,9 +244,9 @@ Sin repositorio, también funciona `npx wrangler pages deploy dist`.
 - Vercel: framework *Vite*, output `dist`.
 - Hosting tradicional: sube el contenido de `dist` por FTP. Si lo publicas dentro de
   un subdirectorio (`/menu/`), compila con `VITE_BASE=/menu/ npm run build`.
-- GitHub Pages: el flujo de `.github/workflows/deploy.yml` publica en cada push a
-  `main` y pasa el nombre del repositorio como base. Requiere activar Pages con
-  origen *GitHub Actions* en los ajustes del repositorio.
+- GitHub Pages: funciona, pero **no aplica `public/_headers`** porque no deja
+  definir cabeceras. El menú queda sin el bloqueo de incrustación ni `nosniff`.
+  Si aun así lo usas, compila pasando el subdirectorio en `VITE_BASE`.
 
 La navegación usa hash (`#/qr`), así que no hace falta configurar reescrituras.
 

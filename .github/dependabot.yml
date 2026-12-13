@@ -2,8 +2,7 @@
 # ACTUALIZACIONES AUTOMÁTICAS
 # Esta es una plantilla que se revende y se queda meses sin tocar:
 # sin algo que avise, las dependencias envejecen en silencio hasta
-# que una vulnerabilidad o una acción retirada rompe el despliegue
-# del cliente.
+# que una vulnerabilidad rompe el despliegue del cliente.
 #
 # Los parches y menores llegan agrupados en un solo PR mensual para
 # no generar ruido. Las majors llegan sueltas, una por PR, porque
@@ -23,11 +22,3 @@ updates:
       menores:
         patterns: ['*']
         update-types: [minor, patch]
-
-  # Mantiene al día el SHA y el comentario de versión de cada acción.
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: monthly
-    commit-message:
-      prefix: 'ci(deps)'
