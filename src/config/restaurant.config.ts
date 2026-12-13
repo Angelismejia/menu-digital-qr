@@ -66,10 +66,12 @@ export const restaurant: RestaurantConfig = {
     fonts: {
       display: "'Anton', 'Barlow Condensed', system-ui, sans-serif",
       heading: "'Barlow Condensed', 'Oswald', system-ui, sans-serif",
-      body: "'DM Sans', system-ui, -apple-system, sans-serif",
+      body: "'DM Sans Variable', 'DM Sans', system-ui, -apple-system, sans-serif",
     },
-    fontsHref:
-      'https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap',
+    /* Vacío a propósito: las fuentes se auto-alojan (ver src/index.css).
+       Si cambias de tipografías, instálalas con npm e impórtalas ahí;
+       volver a Google Fonts obligaría a abrir la CSP del index.html. */
+    fontsHref: '',
   },
 
   /* ---------- Contacto ----------

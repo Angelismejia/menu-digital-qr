@@ -1,6 +1,20 @@
 @import 'tailwindcss';
 
 /* ============================================================
+   FUENTES AUTO-ALOJADAS
+   Se sirven desde el propio dominio en lugar de Google Fonts: así
+   la IP del comensal no viaja a un tercero, el menú no depende de
+   un dominio externo para verse bien y la CSP puede limitar las
+   descargas al propio sitio. Los archivos los trae Vite desde
+   node_modules, con la versión fijada en el lockfile.
+   ============================================================ */
+@import '@fontsource/anton/latin-400.css';
+@import '@fontsource/barlow-condensed/latin-500.css';
+@import '@fontsource/barlow-condensed/latin-600.css';
+@import '@fontsource/barlow-condensed/latin-700.css';
+@import '@fontsource-variable/dm-sans/wght.css';
+
+/* ============================================================
    TEMA · Candy Angelis Digital Menu
    Los valores reales viven en restaurant.config.ts y se inyectan
    en tiempo de ejecución (src/lib/theme.ts). Aquí solo quedan los
@@ -16,7 +30,7 @@
 
   --mw-font-display: 'Anton', 'Barlow Condensed', system-ui, sans-serif;
   --mw-font-heading: 'Barlow Condensed', system-ui, sans-serif;
-  --mw-font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --mw-font-body: 'DM Sans Variable', 'DM Sans', system-ui, -apple-system, sans-serif;
 
   --mw-header: 4.25rem;
 }
