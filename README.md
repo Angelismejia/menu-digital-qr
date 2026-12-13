@@ -226,15 +226,21 @@ El proyecto incluye `wrangler` y el archivo `wrangler.jsonc`, así que la
 compilación se hace en tu máquina y se sube el resultado:
 
 ```bash
-npx wrangler login   # una sola vez, abre el navegador
-npm run deploy       # compila y publica
+npx wrangler login                                               # una sola vez
+npx wrangler pages project create menu-digital-qr \
+  --production-branch main --force                               # solo la primera vez
+npm run deploy                                                   # compila y publica
 ```
 
-`npm run deploy` crea el proyecto `menu-digital-qr` la primera vez y a partir
-de ahí publica sobre él. La dirección sale del nombre del proyecto en
-`wrangler.jsonc`; si lo cambias, cambia también `SITE_URL_FIJA` en
-`vite.config.ts` y las URL absolutas de `index.html`, porque son las que se
-buscan y se sustituyen al compilar.
+El `--force` del segundo comando es necesario: Wrangler 4 redirige `pages` a
+la versión nueva de Pages (integrada en Workers), que espera un Worker y falla
+con *Missing entry-point*. Con `--force` el proyecto se crea en Pages clásico,
+que es el que sirve `_headers` tal cual. Hace falta una sola vez — una vez
+creado el proyecto, `npm run deploy` ya no se redirige y no lleva `--force`.
+
+La dirección sale del nombre del proyecto en `wrangler.jsonc`; si lo cambias,
+cambia también `SITE_URL_FIJA` en `vite.config.ts` y las URL absolutas de
+`index.html`, porque son las que se buscan y se sustituyen al compilar.
 
 En un servidor de integración continua, en lugar de `wrangler login` define
 `CLOUDFLARE_API_TOKEN` con un token con permiso *Cloudflare Pages: Edit*.
