@@ -4,8 +4,9 @@ Plantilla comercial de **menú digital con pedidos por WhatsApp** para restauran
 cafeterías, food trucks y picapollos. Pensada para venderse y reutilizarse:
 un cliente nuevo se monta cambiando **un archivo de configuración** y las imágenes.
 
-> **Demo incluida:** *La Esquina del Sabor* — "Aquí se come bueno."
-> Restaurante ficticio con 27 productos de muestra y precios en RD$.
+> **Demo en vivo:** **<https://menu-digital-qr.pages.dev>**
+> *La Esquina del Sabor* — "Aquí se come bueno." Restaurante ficticio con 27
+> productos de muestra y precios en RD$.
 
 ---
 
@@ -20,16 +21,18 @@ un cliente nuevo se monta cambiando **un archivo de configuración** y las imág
 | Checkout | Comer aquí / Recoger / Delivery, validación, mensaje de WhatsApp formateado |
 | QR | Generador, tarjeta imprimible de marca, descarga PNG en alta resolución |
 | Comercial | Tres planes (Básico, Profesional, Premium) con banderas de funcionalidad |
-| Técnico | React 18 + TypeScript + Vite 6 + Tailwind CSS 4, sin backend ni APIs de pago |
+| Técnico | React 19 + TypeScript 5.6 + Vite 6 + Tailwind CSS 4, sin backend ni APIs de pago |
 
-Peso de la primera carga: **~70 KB de JavaScript comprimido** (el generador de QR se
-carga aparte, solo cuando el dueño entra a esa página).
+Peso de la primera carga: **~106 KB de JavaScript y ~12 KB de CSS**, ya comprimidos
+con gzip. El generador de QR (otros ~13 KB) se carga aparte, solo cuando el dueño
+entra a esa página. Las cifras salen de `npm run build`, que las imprime al final.
 
 ---
 
 ## 2. Instalar y ejecutar
 
-Requisitos: **Node.js 18 o superior**.
+Requisitos: **Node.js 20 o superior**. El archivo `.node-version` fija la 24, que es
+la que usan los hostings que lo leen; Wrangler 4 también pide 20 como mínimo.
 
 ```bash
 npm install        # instalar dependencias
@@ -204,6 +207,12 @@ a un cliente que no quiere el crédito, basta con vaciar `credit` y `pitch`.
 Recomendaciones: imprime a media carta o A5, deja margen blanco alrededor y prueba el
 código con dos teléfonos antes de mandar a imprimir el lote.
 
+> **El QR depende del dominio.** Codifica una dirección concreta, así que al mover el
+> menú a otro hosting o al dominio del cliente, los códigos ya impresos dejan de
+> funcionar. Genéralo de nuevo —y vuelve a imprimirlo— después de cada mudanza. Para
+> que no dependa de dónde se abra la página, fija la dirección definitiva en
+> `qr.menuUrl`.
+
 Los textos de la tarjeta se cambian en `qr.headline`, `qr.caption` y `qr.footnote`.
 
 ---
@@ -297,8 +306,8 @@ src/
 │  └─ ui/          botón, hoja/modal, imagen, cantidad, pegatina, avisos, dibujos
 ├─ config/         configuración del cliente y planes
 ├─ data/           categorías y productos
-├─ hooks/          carrito, localStorage, media queries, rutas, scroll
-├─ lib/            precios, tema, totales, mensaje de WhatsApp
+├─ hooks/          carrito, localStorage, media queries, columnas, rutas, scroll
+├─ lib/            precios, tema, totales, mensaje de WhatsApp, clases (`cn`)
 └─ types/          interfaces del dominio
 ```
 
@@ -311,6 +320,15 @@ src/
 - **Sin librería de animación:** animaciones en CSS + `IntersectionObserver`, con
   soporte de `prefers-reduced-motion`.
 - **Sin router:** enrutado por hash en 20 líneas; la página del QR se carga aparte.
+- **Rejilla sin breakpoints:** el número de columnas lo decide el ancho disponible
+  (`auto-fill` + `minmax`), no una lista de anchos de pantalla. Así la tarjeta nunca
+  crece al encoger la ventana y el menú se adapta igual dentro de un contenedor
+  estrecho que a pantalla completa. Está en la utilidad `menu-grid` de
+  `src/index.css`.
+- **Clases de Tailwind resueltas con `tailwind-merge`:** cuando dos clases del mismo
+  grupo compiten, gana la última que se pasa y no la que Tailwind emita después en
+  el CSS. Sin esto, un `className` de quien llama a un componente puede perder
+  silenciosamente contra el que el componente trae por dentro.
 - **Imágenes locales en WebP** en dos tamaños, con `srcSet`, `loading="lazy"`,
   dimensiones reservadas y respaldo si falla la descarga.
 - **Accesibilidad:** foco visible, foco atrapado en los diálogos, cierre con `Esc`,
