@@ -78,9 +78,9 @@ theme: {
   fonts: {
     display: "'Anton', sans-serif",           // titulares
     heading: "'Barlow Condensed', sans-serif", // etiquetas y botones
-    body:    "'DM Sans', sans-serif",          // texto
+    body:    "'DM Sans Variable', sans-serif", // texto
   },
-  fontsHref: 'https://fonts.googleapis.com/css2?...',
+  fontsHref: '', // vacío: las fuentes se auto-alojan
 }
 ```
 
@@ -88,8 +88,24 @@ Los colores se inyectan como variables CSS (`--mw-orange`, `--mw-charcoal`…) d
 `src/lib/theme.ts`, y Tailwind los consume como `bg-orange`, `text-charcoal`, etc.
 Cambiar la paleta no requiere tocar ni un componente.
 
-Si cambias de tipografías, actualiza también el `<link>` de Google Fonts en
-`index.html` (o auto-aloja las fuentes en `public/fonts` y enlázalas allí).
+**Las tipografías se auto-alojan.** No se carga nada de Google Fonts: la IP del
+comensal no viaja a un tercero, el menú no depende de un dominio externo para verse
+bien y la política de seguridad puede limitar las descargas al propio sitio. Los
+archivos los trae Vite desde `node_modules`, con la versión fijada en el lockfile.
+
+Para cambiar de tipografías, instálalas e impórtalas en `src/index.css`:
+
+```bash
+npm install @fontsource/oswald
+```
+
+```css
+@import '@fontsource/oswald/latin-500.css';
+```
+
+Después ajusta la familia en `theme.fonts`. Ojo con los paquetes variables: su
+familia se llama `'Nombre Variable'` (por eso el config dice `'DM Sans Variable'`).
+Volver a Google Fonts obligaría a abrir la CSP del `index.html`.
 
 El logotipo tipográfico se arma con `brand.wordmark.line1` y `line2`; el isotipo
 circular es `public/img/brand/logo.svg` (se usa además como favicon y en la tarjeta QR).
@@ -213,7 +229,10 @@ Sin repositorio, también funciona `npx wrangler pages deploy dist`.
   trae las cabeceras de caché y seguridad).
 - Vercel: framework *Vite*, output `dist`.
 - Hosting tradicional: sube el contenido de `dist` por FTP. Si lo publicas dentro de
-  un subdirectorio (`/menu/`), ajusta `base` en `vite.config.ts`.
+  un subdirectorio (`/menu/`), compila con `VITE_BASE=/menu/ npm run build`.
+- GitHub Pages: el flujo de `.github/workflows/deploy.yml` publica en cada push a
+  `main` y pasa el nombre del repositorio como base. Requiere activar Pages con
+  origen *GitHub Actions* en los ajustes del repositorio.
 
 La navegación usa hash (`#/qr`), así que no hace falta configurar reescrituras.
 
@@ -251,6 +270,12 @@ src/
   dimensiones reservadas y respaldo si falla la descarga.
 - **Accesibilidad:** foco visible, foco atrapado en los diálogos, cierre con `Esc`,
   etiquetas ARIA en español, textos alternativos y objetivos táctiles cómodos.
+- **Seguridad:** el menú no carga nada de fuera, así que lo declara con una CSP
+  estricta (`default-src 'self'`) que `vite.config.ts` inyecta al compilar. El precio
+  del pedido sale siempre de la carta, nunca de lo guardado en el navegador, y el
+  texto del cliente se sanea antes de armar el mensaje de WhatsApp para que no pueda
+  falsificar líneas. En hostings que admiten cabeceras reales, `public/_headers`
+  añade lo que una `<meta>` no puede expresar.
 
 ---
 
