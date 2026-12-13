@@ -32,7 +32,7 @@ export const ProductCard = memo(function ProductCard({
       className={cn(
         'lift group relative flex gap-4',
         wide
-          ? 'col-span-2 flex-col sm:flex-row sm:items-center sm:gap-6'
+          ? 'col-span-2 flex-col sm:flex-row sm:items-start sm:gap-6'
           : 'col-span-2 flex-row sm:col-span-1 sm:flex-col sm:gap-0',
         unavailable && 'opacity-60',
       )}

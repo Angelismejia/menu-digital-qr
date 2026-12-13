@@ -141,7 +141,10 @@
 /* Titular editorial: tamaño fluido y tracking apretado */
 @utility headline-xl {
   font-family: var(--mw-font-display);
-  font-size: clamp(2.75rem, 8.6vw, 6.25rem);
+  /* El coeficiente vw es más bajo que el de móvil porque desde `md` el
+     titular comparte fila con la foto y dispone de media rejilla. El mínimo
+     de 2.75rem mantiene intacto el tamaño en teléfonos. */
+  font-size: clamp(2.75rem, 7vw, 6.25rem);
   line-height: 0.84;
   letter-spacing: -0.015em;
   text-transform: uppercase;
@@ -161,6 +164,16 @@
   text-transform: uppercase;
   letter-spacing: 0.14em;
   font-size: 0.72rem;
+}
+
+/* Rejilla del menú: el número de columnas lo decide el ancho disponible, no
+   una lista de breakpoints. Así la tarjeta nunca crece al encoger la ventana
+   (el salto 2→3→4 columnas iba de 431 px a 285 px en 32 px de diferencia) y
+   el ancho de tarjeta varía de forma continua entre 240 px y ~290 px.
+   `min(15rem, 100%)` evita el desbordamiento si el contenedor baja de 240 px. */
+@utility menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
 }
 
 /* Formas orgánicas para las fotos (nada de rectángulos por todos lados) */

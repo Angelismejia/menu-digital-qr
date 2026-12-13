@@ -54,7 +54,7 @@ export function WhatsAppPreview({ open, message, onClose, onConfirm }: WhatsAppP
       open={open}
       onClose={onClose}
       title="Vista previa del pedido"
-      className="md:max-w-[34rem]"
+      desktopMaxWidth="md:max-w-[34rem]"
       footer={
         <div className="flex flex-col gap-2.5 sm:flex-row">
           <Button variant="outline" size="md" block onClick={copy}>

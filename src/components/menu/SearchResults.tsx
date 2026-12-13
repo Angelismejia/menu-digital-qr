@@ -47,7 +47,7 @@ export function SearchResults({
       <h2 className="font-heading text-[1.1rem] font-bold uppercase tracking-[0.04em] text-charcoal/60">
         {results.length} {results.length === 1 ? 'resultado' : 'resultados'} para “{query}”
       </h2>
-      <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-7">
+      <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:menu-grid sm:gap-x-5 sm:gap-y-10 lg:gap-x-7">
         {results.map((product, index) => (
           <ProductCard
             key={product.id}

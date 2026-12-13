@@ -1,17 +1,21 @@
 import { ArrowDown, MessageCircle } from 'lucide-react';
 import { SmartImage } from '../ui/SmartImage';
 import { Sticker } from '../ui/Sticker';
-import { Button } from '../ui/Button';
 import { CircleBadge, StarBurst, Underline } from '../ui/Doodles';
 import { restaurant } from '../../config/restaurant.config';
 import { formatPrice } from '../../lib/format';
 import { products } from '../../data/menu';
+import { cn } from '../../lib/cn';
 
 interface HeroProps {
   onContact: () => void;
 }
 
 const cheapest = products.reduce((min, product) => Math.min(min, product.price), Infinity);
+
+const ctaClass =
+  'press inline-flex h-14 items-center justify-center gap-2 rounded-2xl px-5 font-heading ' +
+  'text-[1rem] font-semibold uppercase tracking-[0.08em] md:px-6 lg:px-8';
 
 export function Hero({ onContact }: HeroProps) {
   const { hero, name } = restaurant.brand;
@@ -20,7 +24,7 @@ export function Hero({ onContact }: HeroProps) {
     : [hero.headline, ''];
 
   return (
-    <section id="inicio" className="relative overflow-hidden pt-7 pb-10 lg:pt-14 lg:pb-20">
+    <section id="inicio" className="relative overflow-hidden pt-7 pb-10 md:pt-12 md:pb-16 lg:pt-14 lg:pb-20">
       {/* Fondos decorativos */}
       <div
         aria-hidden
@@ -31,9 +35,9 @@ export function Hero({ onContact }: HeroProps) {
         className="pointer-events-none absolute -left-32 top-1/3 h-72 w-72 rounded-full bg-mustard/25 blur-[2px]"
       />
 
-      <div className="relative mx-auto grid max-w-[86rem] items-center gap-7 px-gutter lg:grid-cols-[1.04fr_0.96fr] lg:gap-x-14 lg:gap-y-8">
+      <div className="relative mx-auto grid max-w-[86rem] items-center gap-7 px-gutter md:grid-cols-[1.12fr_0.88fr] md:gap-x-10 md:gap-y-6 lg:grid-cols-[1.04fr_0.96fr] lg:gap-x-14 lg:gap-y-8">
         {/* ---------- Titular ---------- */}
-        <div className="relative z-10 order-1 lg:order-none lg:col-start-1 lg:row-start-1 lg:self-end">
+        <div className="relative z-10 order-1 md:order-none md:col-start-1 md:row-start-1 md:self-end">
           <div className="flex items-center gap-3">
             <Sticker rotate={-6} tone="mustard" float>
               <StarBurst className="h-3.5 w-3.5 text-orange" />
@@ -54,23 +58,31 @@ export function Hero({ onContact }: HeroProps) {
         </div>
 
         {/* ---------- Texto de apoyo y acciones ---------- */}
-        <div className="relative z-10 order-3 lg:order-none lg:col-start-1 lg:row-start-2 lg:self-start">
+        <div className="relative z-10 order-3 md:order-none md:col-start-1 md:row-start-2 md:self-start">
           <p className="max-w-md text-[1rem] leading-relaxed text-charcoal/72 md:text-[1.08rem]">
             {hero.subheadline}
           </p>
 
+          {/* Los dos botones se escriben a mano, con el mismo alto y el mismo
+              relleno adaptable, para que quepan lado a lado en la columna
+              estrecha de `md` sin partirse en dos filas. No se usa <Button>
+              porque su relleno fijo no se puede sobrescribir por className. */}
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#menu"
-              className="press inline-flex h-14 min-w-[11rem] items-center justify-center gap-2 rounded-2xl bg-orange px-8 font-heading text-[1rem] font-semibold uppercase tracking-[0.08em] text-cream transition-[filter] hover:brightness-110"
+              className={cn(ctaClass, 'min-w-[9.5rem] bg-orange text-cream transition-[filter] hover:brightness-110 lg:min-w-[11rem]')}
             >
               {hero.primaryCta}
               <ArrowDown size={17} strokeWidth={2.6} aria-hidden />
             </a>
-            <Button variant="outline" size="lg" onClick={onContact}>
+            <button
+              type="button"
+              onClick={onContact}
+              className={cn(ctaClass, 'border-[1.5px] border-charcoal/70 text-charcoal transition-colors hover:bg-charcoal hover:text-cream')}
+            >
               <MessageCircle size={17} strokeWidth={2.4} aria-hidden />
               {hero.secondaryCta}
-            </Button>
+            </button>
           </div>
 
           <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t-[1.5px] border-charcoal/12 pt-5">
@@ -90,18 +102,18 @@ export function Hero({ onContact }: HeroProps) {
         </div>
 
         {/* ---------- Composición de la foto ---------- */}
-        <div className="relative order-2 mx-auto mb-3 w-full max-w-[34rem] lg:order-none lg:mb-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-none lg:self-center">
+        <div className="relative order-2 mx-auto mb-3 w-full max-w-[34rem] md:order-none md:mb-0 md:col-start-2 md:row-span-2 md:row-start-1 md:max-w-none md:self-center">
           <div
             aria-hidden
-            className="absolute -right-6 -top-8 hidden h-40 w-40 rounded-full bg-orange/12 lg:block"
+            className="absolute -right-6 -top-8 hidden h-40 w-40 rounded-full bg-orange/12 md:block"
           />
           <div className="blob-a relative overflow-hidden border-[1.5px] border-charcoal/85 bg-charcoal/5 shadow-[10px_12px_0_0_var(--mw-charcoal)]">
-            <div className="aspect-[5/4] w-full lg:aspect-auto lg:h-[29rem] xl:h-[33rem]">
+            <div className="aspect-[5/4] w-full md:aspect-auto md:h-[24rem] lg:h-[29rem] xl:h-[33rem]">
               <SmartImage
                 src={hero.image}
                 src2x={hero.image2x}
                 baseWidth={700}
-                sizes="(min-width: 1024px) 42vw, 92vw"
+                sizes="(min-width: 768px) 42vw, 92vw"
                 alt={hero.imageAlt}
                 priority
                 width={700}

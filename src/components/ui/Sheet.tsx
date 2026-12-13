@@ -21,6 +21,11 @@ interface SheetProps {
   bareHeader?: boolean;
   children: ReactNode;
   footer?: ReactNode;
+  /** Ancho del panel en escritorio, p. ej. `md:max-w-[30rem]`. Va aparte de
+   *  `className` a propósito: dos `md:max-w-[…]` sobre el mismo elemento
+   *  tienen igual especificidad y gana el que Tailwind emita último, no el
+   *  que pase quien llama. Así solo hay una clase de ancho en juego. */
+  desktopMaxWidth?: string;
   className?: string;
 }
 
@@ -37,6 +42,7 @@ export function Sheet({
   bareHeader = false,
   children,
   footer,
+  desktopMaxWidth,
   className,
 }: SheetProps) {
   const isDesktop = useIsDesktop();
@@ -101,7 +107,14 @@ export function Sheet({
 
   if (!mounted) return null;
 
-  const desktopPanel = variant === 'drawer' ? 'md:ml-auto md:h-full md:max-w-[28rem]' : 'md:m-auto md:max-w-[52rem]';
+  /* El panel de escritorio se coloca con márgenes automáticos. Ojo: `m-auto` y
+     `mt-0` no pueden convivir en el mismo elemento, porque Tailwind emite
+     `.md:m-auto` antes que `.md:mt-0` y el segundo gana, dejando el modal
+     pegado al borde superior. Por eso cada variante fija aquí sus márgenes. */
+  const desktopPanel =
+    variant === 'drawer'
+      ? cn('md:mt-0 md:ml-auto md:h-full', desktopMaxWidth ?? 'md:max-w-[28rem]')
+      : cn('md:m-auto', desktopMaxWidth ?? 'md:max-w-[52rem]');
   const desktopRadius = variant === 'drawer' ? 'md:rounded-none md:rounded-l-[2rem]' : 'md:rounded-[2rem]';
   const enterAnim = isDesktop
     ? variant === 'drawer'
@@ -136,7 +149,7 @@ export function Sheet({
         tabIndex={-1}
         className={cn(
           'relative mt-auto flex max-h-[92svh] w-full flex-col overflow-hidden rounded-t-[2rem] bg-cream outline-none',
-          'md:mt-0 md:max-h-[88vh]',
+          'md:max-h-[88vh]',
           desktopPanel,
           desktopRadius,
           variant === 'drawer' && 'md:max-h-full',

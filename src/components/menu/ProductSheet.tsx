@@ -39,7 +39,7 @@ export function ProductSheet({ product, open, onClose, onAdd, showAdd }: Product
       onClose={onClose}
       title={product.name}
       bareHeader
-      className="md:max-w-[54rem]"
+      desktopMaxWidth="md:max-w-[54rem]"
       footer={
         showAdd && product.available ? (
           <div className="flex items-center gap-3">

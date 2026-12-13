@@ -1,6 +1,8 @@
-import { memo } from 'react';
+import { memo, useRef } from 'react';
 import { ProductCard } from './ProductCard';
 import { useReveal } from '../../hooks/useReveal';
+import { useGridColumns } from '../../hooks/useGridColumns';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { cn } from '../../lib/cn';
 import type { Category, Product } from '../../types';
 
@@ -21,10 +23,26 @@ export const MenuSection = memo(function MenuSection({
   showAdd,
 }: MenuSectionProps) {
   const { ref, visible } = useReveal<HTMLElement>();
-  if (products.length === 0) return null;
+  const gridRef = useRef<HTMLDivElement>(null);
+  const columns = useGridColumns(gridRef);
+  /* Por debajo de `sm` cada tarjeta ocupa la fila entera, así que no puede
+     quedar ninguna suelta y no hay nada que corregir. */
+  const tiled = useMediaQuery('(min-width: 40rem)');
 
-  // La primera pieza de cada categoría se muestra en formato editorial.
-  const heroIndex = products.length >= 3 ? 0 : -1;
+  /* La pieza editorial ocupa dos celdas. Eso desplaza el resto y puede dejar
+     una única tarjeta sola en la última fila (con 4 platos y 4 columnas
+     pasaba justo eso). Se comprueba si ocurriría y, si quitarla lo evita, se
+     renuncia al formato editorial en esa categoría. `columns === 0` significa
+     que aún no se ha medido: entonces se mantiene el comportamiento normal. */
+  const strands = (cells: number) =>
+    columns > 1 && cells > columns && cells % columns === 1;
+  const editorial =
+    products.length >= 3 &&
+    !(tiled && strands(products.length + 1) && !strands(products.length));
+
+  const heroIndex = editorial ? 0 : -1;
+
+  if (products.length === 0) return null;
 
   return (
     <section
@@ -42,7 +60,10 @@ export const MenuSection = memo(function MenuSection({
         )}
       </div>
 
-      <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-7">
+      <div
+        ref={gridRef}
+        className="mt-7 grid grid-cols-2 gap-x-4 gap-y-8 sm:menu-grid sm:gap-x-5 sm:gap-y-10 lg:gap-x-7"
+      >
         {products.map((product, index) => (
           <ProductCard
             key={product.id}

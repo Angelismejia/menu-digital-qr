@@ -1,4 +1,5 @@
-import { ArrowRight, Plus } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, Plus } from 'lucide-react';
 import { SmartImage } from '../ui/SmartImage';
 import { StarBurst } from '../ui/Doodles';
 import { formatPrice } from '../../lib/format';
@@ -16,7 +17,48 @@ interface FeaturedRailProps {
 /** Carrusel de destacados sobre fondo oscuro: rompe el ritmo de la página. */
 export function FeaturedRail({ products, onOpen, onQuickAdd, showAdd }: FeaturedRailProps) {
   const { ref, visible } = useReveal<HTMLElement>();
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  /* `start`/`end` indican si queda recorrido hacia cada lado. Sirven para
+     ocultar la flecha que no llevaría a ninguna parte y para que el lector
+     de pantalla no anuncie un control inservible. */
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(true);
+
+  const syncEdges = useCallback(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    setAtStart(el.scrollLeft <= 1);
+    setAtEnd(el.scrollLeft >= max - 1);
+  }, []);
+
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    syncEdges();
+    const observer = new ResizeObserver(syncEdges);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [syncEdges]);
+
+  /* Avanza el ancho de una tarjeta más su separación, para que el carril
+     quede siempre encuadrado en un borde de tarjeta. */
+  const nudge = useCallback((direction: 1 | -1) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const card = el.querySelector('article');
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+    const step = card ? card.getBoundingClientRect().width + gap : el.clientWidth * 0.8;
+    el.scrollBy({ left: step * direction, behavior: 'smooth' });
+  }, []);
+
   if (products.length === 0) return null;
+
+  const arrowClass =
+    'press absolute top-[8.5rem] z-20 hidden h-11 w-11 place-items-center rounded-full ' +
+    'border-[1.5px] border-cream/25 bg-charcoal/85 text-cream backdrop-blur-sm ' +
+    'transition-colors hover:border-mustard hover:bg-mustard hover:text-charcoal ' +
+    '[@media(hover:hover)]:grid';
 
   return (
     <section
@@ -50,8 +92,34 @@ export function FeaturedRail({ products, onOpen, onQuickAdd, showAdd }: Featured
         </div>
       </div>
 
-      <div className="no-scrollbar scroll-px-gutter relative mt-8 flex snap-x snap-proximity gap-4 overflow-x-auto px-gutter pb-2 md:gap-6">
-        {products.map((product) => (
+      {/* El carril comparte contenedor con el encabezado para que la primera
+          tarjeta arranque en la misma línea vertical que el título. */}
+      <div className="relative mx-auto max-w-[86rem]">
+        <button
+          type="button"
+          onClick={() => nudge(-1)}
+          aria-label="Ver destacados anteriores"
+          hidden={atStart}
+          className={cn(arrowClass, 'left-4')}
+        >
+          <ArrowLeft size={18} strokeWidth={2.6} aria-hidden />
+        </button>
+        <button
+          type="button"
+          onClick={() => nudge(1)}
+          aria-label="Ver más destacados"
+          hidden={atEnd}
+          className={cn(arrowClass, 'right-4')}
+        >
+          <ArrowRight size={18} strokeWidth={2.6} aria-hidden />
+        </button>
+
+        <div
+          ref={scrollerRef}
+          onScroll={syncEdges}
+          className="no-scrollbar scroll-px-gutter relative mt-8 flex snap-x snap-proximity gap-4 overflow-x-auto px-gutter pb-2 md:gap-6"
+        >
+          {products.map((product) => (
           <article
             key={product.id}
             className="group relative w-[17rem] shrink-0 snap-start md:w-[20rem]"
@@ -96,8 +164,9 @@ export function FeaturedRail({ products, onOpen, onQuickAdd, showAdd }: Featured
               {product.description}
             </p>
           </article>
-        ))}
-        <div aria-hidden className="w-2 shrink-0" />
+          ))}
+          <div aria-hidden className="w-2 shrink-0" />
+        </div>
       </div>
     </section>
   );

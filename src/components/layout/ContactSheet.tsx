@@ -9,7 +9,7 @@ export function ContactSheet({ open, onClose }: { open: boolean; onClose: () => 
   const { brand, contact, hours, demoMode } = restaurant;
 
   return (
-    <Sheet open={open} onClose={onClose} title="Contáctanos" className="md:max-w-[30rem]">
+    <Sheet open={open} onClose={onClose} title="Contáctanos" desktopMaxWidth="md:max-w-[30rem]">
       <div className="space-y-5 px-5 py-5 md:px-7">
         <div className="flex items-start gap-3">
           <Phone size={18} strokeWidth={2.2} aria-hidden className="mt-0.5 shrink-0 text-orange" />

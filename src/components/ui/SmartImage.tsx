@@ -54,8 +54,7 @@ export const SmartImage = memo(function SmartImage({
       width={width}
       height={height}
       loading={priority ? 'eager' : 'lazy'}
-      // @ts-expect-error — atributo válido en navegadores, aún no tipado
-      fetchpriority={priority ? 'high' : undefined}
+      fetchPriority={priority ? 'high' : undefined}
       decoding={priority ? 'sync' : 'async'}
       draggable={false}
       onLoad={() => setLoaded(true)}

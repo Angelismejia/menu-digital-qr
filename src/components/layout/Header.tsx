@@ -68,7 +68,10 @@ export const Header = memo(function Header({
             <Wordmark size="sm" />
           </a>
 
-          <nav className="hidden items-center gap-7 lg:flex" aria-label="Secciones">
+          <nav
+            className="hidden shrink-0 items-center gap-4 whitespace-nowrap md:flex lg:gap-7"
+            aria-label="Secciones"
+          >
             <a href="#menu" className="font-heading text-sm font-semibold uppercase tracking-[0.12em] hover:text-orange">
               Menú
             </a>
